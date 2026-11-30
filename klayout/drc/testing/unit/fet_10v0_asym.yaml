@@ -1,0 +1,3 @@
+variant: "D"
+decks: "all,-density"
+run_mode: "deep"
