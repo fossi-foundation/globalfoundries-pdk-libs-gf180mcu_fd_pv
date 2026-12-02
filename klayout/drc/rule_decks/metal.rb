@@ -56,9 +56,11 @@ def metal_rules(idx:)
   # wide_m = metal_drawn - metal_drawn.drc(width < 10.um).polygons
   # For now use this rule since the other is too slow
   wide_m = metal_drawn.sized(-5.um, 0.um).sized(0.um, -5.um).sized(5.um, 0.um).sized(0.um, 5.um).and(metal_drawn)
-  m2b_l1 = metal_drawn.separation(wide_m, 0.3.um, euclidian, without_touching_edges)
+  wide_edges = metal_drawn.edges & wide_m
+  m2b_l1 = metal_drawn.edges.separation(wide_edges, 0.3.um, euclidian, without_touching_edges)
   m2b_l1.output("M#{idx}.2b", "M#{idx}.2b : Space to wide Metal#{idx} (length & width > 10um) : 0.3µm")
   m2b_l1.forget
+  wide_edges.forget
   wide_m.forget
 
   logger.info("Executing rule M#{idx}.3")
