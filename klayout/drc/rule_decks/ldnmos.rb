@@ -237,7 +237,17 @@ GF180_DRC_REGISTRY.register(
 
   # Rule MDN.10d: Min/Max POLY2 on field space to LDNMOS drain COMP.
   logger.info('Executing rule MDN.10d')
-  mdn_10d_field   = ncomp.and(poly2_drawn).sized(1.um, 0).and(poly2_drawn)
+  # POLY2 on field towards the drain, for either device orientation. Along the
+  # channel the poly leaves COMP on the drain side only, so the gate touches one
+  # extension. Along the width it touches two end caps, which are not used.
+  mdn_10d_gate    = ncomp.and(poly2_drawn)
+  mdn_10d_grow_x  = mdn_10d_gate.sized(1.um, 0).and(poly2_drawn).not(ncomp)
+  mdn_10d_grow_y  = mdn_10d_gate.sized(0, 1.um).and(poly2_drawn).not(ncomp)
+  mdn_10d_ext_x   = mdn_10d_grow_x.not(mdn_10d_grow_y)
+  mdn_10d_ext_y   = mdn_10d_grow_y.not(mdn_10d_grow_x)
+  mdn_10d_drain   = mdn_10d_ext_x.interacting(mdn_10d_gate.interacting(mdn_10d_ext_x, 1, 1))
+                      .join(mdn_10d_ext_y.interacting(mdn_10d_gate.interacting(mdn_10d_ext_y, 1, 1)))
+  mdn_10d_field   = mdn_10d_gate.join(mdn_10d_drain).merged
   mdn_10d_not_max = ncomp_mdn.inside(mvsd).drc(separation(mdn_10d_field) <= 0.16.um)
   mdn_10d_ext     = ncomp.sized(0.36.um).sized(-0.36.um).extents
   mdn_10d_max     = mdn_10d_ext.not(mdn_10d_not_max.polygons).not(ncomp).not(poly2_drawn).inside(mvsd)
@@ -249,6 +259,12 @@ GF180_DRC_REGISTRY.register(
   mdn_10d_field.forget
   mdn_10d_not_max.forget
   mdn_10d_ext.forget
+  mdn_10d_drain.forget
+  mdn_10d_ext_x.forget
+  mdn_10d_grow_x.forget
+  mdn_10d_grow_y.forget
+  mdn_10d_ext_y.forget
+  mdn_10d_gate.forget
   mdn_10d_max.forget
   mdn_10d_min.forget
   mdn_10d_overlap.forget
