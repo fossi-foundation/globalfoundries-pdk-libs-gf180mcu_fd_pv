@@ -397,7 +397,8 @@ GF180_DRC_REGISTRY.register(
   ## Guideline to improve the latch up immunity.
   logger.info('Executing rule MDN.17')
   mdn_17_pcomp = pcomp_holes.and(ldmos_xtor.interacting(mvsd))
-  mdn_17_ldnmos = ncomp_ld.join(poly_ld).join(mvsd_mdn)
+  # Only LDNMOS (LDMOS_XTOR with MVSD); an LDPMOS's NCOMP guard ring is not an LDNMOS.
+  mdn_17_ldnmos = ncomp_ld.join(poly_ld).join(mvsd_mdn).and(ldmos_xtor.interacting(mvsd))
   mdn17_l1 = mdn_17_ldnmos.not_inside(mdn_17_pcomp)
   mdn17_l2 = ldmos_xtor.and(dualgate).interacting(mvsd).not_covering(pcomp)
   mdn17_l = mdn17_l1.join(mdn17_l2)
