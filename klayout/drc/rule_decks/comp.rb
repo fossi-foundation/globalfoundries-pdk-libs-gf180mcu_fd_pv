@@ -623,11 +623,20 @@ GF180_DRC_REGISTRY.register(
   df14_poss_bad_active = nactive_3p3v.not_interacting(ptap.sized(20.0.um, diamond_limit))
   df14_good_active = df14_poss_bad_active.sep(ptap, 20.0.um).polygons
   df14_l1 = df14_poss_bad_active.not_interacting(df14_good_active)
+  # The tap must also be in the same p-region: size ptap by 20um without crossing a well boundary.
+  # A tap in the substrate stays outside DNWELL, a tap in an isolated p-well (LVPWELL in DNWELL)
+  # stays inside it. octagon_limit never under-sizes, so the distance itself is still set above.
+  # Use steps of 0.5, compatible with min width of DNWELL (1.7) and min space of LVPWELL (0.86).
+  df14_ptap_sub = ptap.not(dnwell).sized(20.um, size_outside(dnwell), steps(40), octagon_limit)
+  df14_ptap_pw = ptap.and(dnwell_p).sized(20.um, size_inside(dnwell_p), steps(40), octagon_limit)
+  df14_l1 = df14_l1.or(nactive_3p3v.not_interacting(df14_ptap_sub.join(df14_ptap_pw)))
   df14_l1.output('DF.14_LV',
                  'DF.14_LV : Max distance of substrate tap (PCOMP outside Nwell) from (NCOMP outside Nwell): 20um')
   df14_l1.forget
   df14_good_active.forget
   df14_poss_bad_active.forget
+  df14_ptap_sub.forget
+  df14_ptap_pw.forget
   nactive_3p3v.forget
 end
 
@@ -643,11 +652,20 @@ GF180_DRC_REGISTRY.register(
   df14_poss_bad_active = nactive_56v.not_interacting(ptap.sized(15.0.um, diamond_limit))
   df14_good_active = df14_poss_bad_active.sep(ptap, 15.0.um).polygons
   df14_l1 = df14_poss_bad_active.not_interacting(df14_good_active)
+  # The tap must also be in the same p-region: size ptap by 15um without crossing a well boundary.
+  # A tap in the substrate stays outside DNWELL, a tap in an isolated p-well (LVPWELL in DNWELL)
+  # stays inside it. octagon_limit never under-sizes, so the distance itself is still set above.
+  # Use steps of 0.5, compatible with min width of DNWELL (1.7) and min space of LVPWELL (0.86).
+  df14_ptap_sub = ptap.not(dnwell).sized(15.um, size_outside(dnwell), steps(30), octagon_limit)
+  df14_ptap_pw = ptap.and(dnwell_p).sized(15.um, size_inside(dnwell_p), steps(30), octagon_limit)
+  df14_l1 = df14_l1.or(nactive_56v.not_interacting(df14_ptap_sub.join(df14_ptap_pw)))
   df14_l1.output('DF.14_MV',
                  'DF.14_MV : Max distance of substrate tap (PCOMP outside Nwell) from (NCOMP outside Nwell): 15um')
   df14_l1.forget
   df14_good_active.forget
   df14_poss_bad_active.forget
+  df14_ptap_sub.forget
+  df14_ptap_pw.forget
   nactive_56v.forget
 end
 
