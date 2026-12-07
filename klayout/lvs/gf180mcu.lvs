@@ -72,16 +72,21 @@ exec_start_time = Time.now
 
 logger = Logger.new($stdout)
 
+# Don't buffer the output: This is to ensure that for long running
+# operations always the latest output is displayed.
+$stdout.sync = true
+
+# Custom formatter including timestamp and memory usage
 logger.formatter = proc do |_severity, datetime, _progname, msg|
-  "#{datetime}: Memory Usage (" + `pmap #{Process.pid} | tail -1`[10, 40].strip + ") : #{msg}
-"
+  memory_usage = "#{RBA::Timer.memory_size / 1024}K"
+  "#{datetime}: Memory Usage (#{memory_usage}) : #{msg}\n"
 end
 
 #================================================
 #----------------- FILE SETUP -------------------
 #================================================
-logger.info("Starting running GF180MCU Klayout LVS runset on #{$input}")
-logger.info("Ruby Version for klayout: #{RUBY_VERSION}")
+logger.info("Starting running GF180MCU KLayout LVS runset on #{$input}")
+logger.info("Ruby version: #{RUBY_VERSION}")
 
 if $input
   if $topcell
@@ -102,11 +107,11 @@ else
 end
 
 if $report
-  logger.info("GF180MCU Klayout LVS runset output at: #{$report}")
+  logger.info("GF180MCU KLayout LVS runset output at: #{$report}")
   report_lvs($report)
 else
   report_path = layout_dir.join("#{source.cell_name}.lvsdb").to_s
-  logger.info("GF180MCU Klayout LVS runset output at default location: #{report_path}")
+  logger.info("GF180MCU KLayout LVS runset output at default location: #{report_path}")
   report_lvs(report_path)
 end
 
@@ -164,7 +169,7 @@ else
   netlist_path = layout_dir.join("#{source.cell_name}_extracted.cir")
   target_netlist(netlist_path.to_s, extracted_netlist_writer,
                  "Extracted by KLayout with GF180MCU LVS runset on : #{Time.now.strftime('%d/%m/%Y %H:%M')}")
-  logger.info("GF180MCU Klayout LVS extracted netlist file at: #{source.cell_name}_extracted.cir")
+  logger.info("GF180MCU KLayout LVS extracted netlist file at: #{source.cell_name}_extracted.cir")
 end
 
 # SIMPLIFY
@@ -243,7 +248,7 @@ METAL_TOP = $metal_top || '9K'
 logger.info("METAL_TOP Selected is #{METAL_TOP}")
 
 # METAL_LEVEL
-METAL_LEVEL = $metal_level || '6LM'
+METAL_LEVEL = $metal_level || '5LM'
 
 logger.info("METAL_STACK Selected is #{METAL_LEVEL}")
 
@@ -256,6 +261,8 @@ logger.info("POLY_RES Selected is #{POLY_RES}")
 MIM_OPTION = $mim_option || 'B'
 
 logger.info("MIM Option selected: #{MIM_OPTION}")
+
+error('Sorry! Currently, only MIM_OPTION B is supported.') if MIM_OPTION != 'B'
 
 # MIM
 MIM_CAP = $mim_cap || '2'
