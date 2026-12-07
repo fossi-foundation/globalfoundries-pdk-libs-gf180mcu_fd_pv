@@ -229,7 +229,7 @@ METAL_TOP = $metal_top || '9K'
 logger.info("METAL_TOP Selected is #{METAL_TOP}")
 
 # METAL_LEVEL
-METAL_LEVEL = $metal_level || '6LM'
+METAL_LEVEL = $metal_level || '5LM'
 
 logger.info("METAL_STACK Selected is #{METAL_LEVEL}")
 
@@ -242,6 +242,8 @@ logger.info("POLY_RES Selected is #{POLY_RES}")
 MIM_OPTION = $mim_option || 'B'
 
 logger.info("MIM Option selected: #{MIM_OPTION}")
+
+error('Sorry! Currently, only MIM_OPTION B is supported.') if MIM_OPTION != 'B'
 
 # MIM
 MIM_CAP = $mim_cap || '2'
