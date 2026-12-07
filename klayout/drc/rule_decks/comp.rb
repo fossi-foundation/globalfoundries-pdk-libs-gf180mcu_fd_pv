@@ -562,15 +562,10 @@ GF180_DRC_REGISTRY.register(
   priority: 0,
   tags: %w[all feol comp]
 ) do
-  # Size ntap by 20um, staying inside nwell, using octagon_limit to approximate a circle.
-  # Use steps of 0.5, compatible with min space of nwell (0.6).
+  # Size ntap by 20um, staying inside all_nwell, using octagon_limit to approximate a circle.
+  # Use steps of 0.5, compatible with min space of nwell (0.6) and of DNWELL (2.5).
   logger.info('Preparations for rule DF.13_LV')
-  df13_ntap_sized = ntap
-  sz = 0.0
-  while sz < 20.0
-    df13_ntap_sized = df13_ntap_sized.sized(0.5.um, octagon_limit).and(nwell)
-    sz += 0.5
-  end
+  df13_ntap_sized = ntap.sized(20.um, size_inside(all_nwell), steps(40), octagon_limit)
   df13_ntap_sized_by20 = df13_ntap_sized
   logger.info('Executing rule DF.13_LV')
   pactive_3p3v = pactive.not_interacting(v5_xtor).not_interacting(dualgate)
@@ -590,15 +585,10 @@ GF180_DRC_REGISTRY.register(
   priority: 0,
   tags: %w[all feol comp]
 ) do
-  # Size ntap by 15um, staying inside nwell, using octagon_limit to approximate a circle.
-  # Use steps of 0.5, compatible with min space of nwell (0.6).
+  # Size ntap by 15um, staying inside all_nwell, using octagon_limit to approximate a circle.
+  # Use steps of 0.5, compatible with min space of nwell (0.6) and of DNWELL (2.5).
   logger.info('Preparations for rule DF.13_MV')
-  df13_ntap_sized = ntap
-  sz = 0.0
-  while sz < 15.0
-    df13_ntap_sized = df13_ntap_sized.sized(0.5.um, octagon_limit).and(nwell)
-    sz += 0.5
-  end
+  df13_ntap_sized = ntap.sized(15.um, size_inside(all_nwell), steps(30), octagon_limit)
   df13_ntap_sized_by15 = df13_ntap_sized
   logger.info('Executing rule DF.13_MV')
   pactive_56v = pactive.overlapping(dualgate)
