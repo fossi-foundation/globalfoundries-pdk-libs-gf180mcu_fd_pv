@@ -154,7 +154,7 @@ logger.info("Extracted netlist with comments in details: #{SPICE_WITH_COMMENTS}"
 
 # Writer for the extracted netlist, using the new delegate
 def extracted_netlist_writer
-  writer = RBA::NetlistSpiceWriter.new(SubcircuitModelsWriter.new)
+  writer = RBA::NetlistSpiceWriter.new(PrimitiveDevicesWriter.new)
   writer.use_net_names = SPICE_WITH_NET_NAMES
   writer.with_comments = SPICE_WITH_COMMENTS
   writer

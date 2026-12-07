@@ -110,17 +110,20 @@ end
 
 # rubocop:disable Style/OneClassPerFile
 #=========== CUSTOM WRITER ===========
-# Writes MIM capacitors as calls of the PDK's subcircuit models, as xschem netlists do, so that the
-# extracted netlist can be simulated. Other devices are written as usual.
-class SubcircuitModelsWriter < RBA::NetlistSpiceWriterDelegate
+# Adds the width and length of MIM capacitors to their C element, as the SPICE models take those
+# and not the area and perimeter. Other devices are written as usual.
+class PrimitiveDevicesWriter < RBA::NetlistSpiceWriterDelegate
   def write_device(device)
     return super unless device.device_class.is_a?(MIMCap)
 
     nets = [RBA::DeviceClassCapacitor::TERMINAL_A, RBA::DeviceClassCapacitor::TERMINAL_B]
            .map { |terminal| net_to_string(device.net_for_terminal(terminal)) }
-    w, l = MIMCap.width_and_length(device.parameter('A'), device.parameter('P'))
-    emit_line("XC#{format_name(device.expanded_name)} #{nets.join(' ')} #{format_name(device.device_class.name)} " \
-              "c_width=#{format('%.12g', w)}U c_length=#{format('%.12g', l)}U")
+    area = device.parameter('A')
+    perimeter = device.parameter('P')
+    w, l = MIMCap.width_and_length(area, perimeter)
+    emit_line("C#{format_name(device.expanded_name)} #{nets.join(' ')} #{format('%.12g', device.parameter('C'))} " \
+              "#{format_name(device.device_class.name)} A=#{format('%.12g', area)}P P=#{format('%.12g', perimeter)}U " \
+              "W=#{format('%.12g', w)}U L=#{format('%.12g', l)}U")
   end
 end
 
