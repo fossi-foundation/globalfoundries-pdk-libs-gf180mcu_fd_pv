@@ -44,9 +44,8 @@ exec_start_time = Time.now
 
 logger = Logger.new($stdout)
 
-# Don't buffer the output
-# This is to ensure that for long running DRC rules
-# always the correct one is displayed.
+# Don't buffer the output: This is to ensure that for long running
+# operations always the latest output is displayed.
 $stdout.sync = true
 
 # Custom formatter including timestamp and memory usage
@@ -58,8 +57,8 @@ end
 #================================================
 #----------------- FILE SETUP -------------------
 #================================================
-logger.info("Starting running GF180MCU Klayout DRC runset on #{$input}")
-logger.info("Ruby Version for klayout: #{RUBY_VERSION}")
+logger.info("Starting running GF180MCU KLayout DRC runset on #{$input}")
+logger.info("Ruby version: #{RUBY_VERSION}")
 
 # As klayout wraps the current code, it is not trivial to access variables from
 # the rule files. Hence we define a global here for the registry
