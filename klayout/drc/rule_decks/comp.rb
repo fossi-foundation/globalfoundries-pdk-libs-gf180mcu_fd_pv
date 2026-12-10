@@ -610,14 +610,29 @@ GF180_DRC_REGISTRY.register(
 ) do
   logger.info('Executing rule DF.14_LV')
   nactive_3p3v = nactive.not_interacting(v5_xtor).not_interacting(dualgate)
-  df14_poss_bad_active = nactive_3p3v.not_interacting(ptap.sized(20.0.um, diamond_limit))
-  df14_good_active = df14_poss_bad_active.sep(ptap, 20.0.um).polygons
-  df14_l1 = df14_poss_bad_active.not_interacting(df14_good_active)
+  # A tap only counts in its own p-region: the substrate, or one isolated p-well (LVPWELL in DNWELL).
+  df14_ptap_sub = ptap.not(dnwell)
+  df14_ptap_pw = ptap.and(dnwell_p)
+  # Size the taps without crossing a well boundary. octagon_limit reaches 8.3% further toward the
+  # corners of the octagon, so size by 18.4um: that is 19.92um at most, and what it reaches is good.
+  # Use steps of 0.46, compatible with min width of DNWELL (1.7) and min space of LVPWELL (0.86).
+  df14_ptap_sub_sized = df14_ptap_sub.sized(18.4.um, size_outside(dnwell), steps(40), octagon_limit)
+  df14_ptap_pw_sized = df14_ptap_pw.sized(18.4.um, size_inside(dnwell_p), steps(40), octagon_limit)
+  df14_poss_bad_active = nactive_3p3v.not_interacting(df14_ptap_sub_sized.join(df14_ptap_pw_sized))
+  # The final check is the exact distance, where the connection stays in the same p-region too.
+  df14_good_sub = df14_poss_bad_active.sep(df14_ptap_sub, 20.um).polygons.outside(dnwell)
+  df14_good_pw = df14_poss_bad_active.sep(df14_ptap_pw, 20.um).polygons.inside(dnwell_p)
+  df14_l1 = df14_poss_bad_active.not_interacting(df14_good_sub.join(df14_good_pw))
   df14_l1.output('DF.14_LV',
                  'DF.14_LV : Max distance of substrate tap (PCOMP outside Nwell) from (NCOMP outside Nwell): 20um')
   df14_l1.forget
-  df14_good_active.forget
+  df14_good_sub.forget
+  df14_good_pw.forget
   df14_poss_bad_active.forget
+  df14_ptap_sub_sized.forget
+  df14_ptap_pw_sized.forget
+  df14_ptap_sub.forget
+  df14_ptap_pw.forget
   nactive_3p3v.forget
 end
 
@@ -630,14 +645,29 @@ GF180_DRC_REGISTRY.register(
 ) do
   logger.info('Executing rule DF.14_MV')
   nactive_56v = nactive.overlapping(dualgate)
-  df14_poss_bad_active = nactive_56v.not_interacting(ptap.sized(15.0.um, diamond_limit))
-  df14_good_active = df14_poss_bad_active.sep(ptap, 15.0.um).polygons
-  df14_l1 = df14_poss_bad_active.not_interacting(df14_good_active)
+  # A tap only counts in its own p-region: the substrate, or one isolated p-well (LVPWELL in DNWELL).
+  df14_ptap_sub = ptap.not(dnwell)
+  df14_ptap_pw = ptap.and(dnwell_p)
+  # Size the taps without crossing a well boundary. octagon_limit reaches 8.3% further toward the
+  # corners of the octagon, so size by 13.8um: that is 14.94um at most, and what it reaches is good.
+  # Use steps of 0.46, compatible with min width of DNWELL (1.7) and min space of LVPWELL (0.86).
+  df14_ptap_sub_sized = df14_ptap_sub.sized(13.8.um, size_outside(dnwell), steps(30), octagon_limit)
+  df14_ptap_pw_sized = df14_ptap_pw.sized(13.8.um, size_inside(dnwell_p), steps(30), octagon_limit)
+  df14_poss_bad_active = nactive_56v.not_interacting(df14_ptap_sub_sized.join(df14_ptap_pw_sized))
+  # The final check is the exact distance, where the connection stays in the same p-region too.
+  df14_good_sub = df14_poss_bad_active.sep(df14_ptap_sub, 15.um).polygons.outside(dnwell)
+  df14_good_pw = df14_poss_bad_active.sep(df14_ptap_pw, 15.um).polygons.inside(dnwell_p)
+  df14_l1 = df14_poss_bad_active.not_interacting(df14_good_sub.join(df14_good_pw))
   df14_l1.output('DF.14_MV',
                  'DF.14_MV : Max distance of substrate tap (PCOMP outside Nwell) from (NCOMP outside Nwell): 15um')
   df14_l1.forget
-  df14_good_active.forget
+  df14_good_sub.forget
+  df14_good_pw.forget
   df14_poss_bad_active.forget
+  df14_ptap_sub_sized.forget
+  df14_ptap_pw_sized.forget
+  df14_ptap_sub.forget
+  df14_ptap_pw.forget
   nactive_56v.forget
 end
 
