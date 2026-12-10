@@ -237,7 +237,8 @@ GF180_DRC_REGISTRY.register(
 
   # Rule MDN.10d: Min/Max POLY2 on field space to LDNMOS drain COMP.
   logger.info('Executing rule MDN.10d')
-  mdn_10d_field   = ncomp.and(poly2_drawn).sized(1.um, 0).and(poly2_drawn)
+  # Close the comp gap and get the full width (or gate length) of the poly2 gate
+  mdn_10d_field   = ncomp.sized(1.um).sized(-1.um).and(poly2_drawn)
   mdn_10d_not_max = ncomp_mdn.inside(mvsd).drc(separation(mdn_10d_field) <= 0.16.um)
   mdn_10d_ext     = ncomp.sized(0.36.um).sized(-0.36.um).extents
   mdn_10d_max     = mdn_10d_ext.not(mdn_10d_not_max.polygons).not(ncomp).not(poly2_drawn).inside(mvsd)
