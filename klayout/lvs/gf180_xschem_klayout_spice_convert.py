@@ -19,6 +19,10 @@ gf180_xschem_klayout_spice_convert.py
 
 Adapt SPICE textfiles from xschem export to klayout by applying ordered transformation rules.
 
+With --reverse, go the other way: turn primitive devices of a netlist extracted by the klayout LVS
+deck back into calls of the PDK's subcircuit models, so that the netlist can be simulated.
+Only MIM capacitors are converted so far.
+
 Based on https://github.com/Scafir/pdk-spice-convert, relicensed to Apache 2 license with
 permission from the author.
 
@@ -425,6 +429,59 @@ class ConditionalLeadingXReplaceRule(Rule):
         return f"{leading_ws}{new_rest}"
 
 
+class PrimitiveToSubcircuitRule(Rule):
+    """
+    Reverse direction: write a primitive two-terminal device from a klayout-extracted netlist as
+    a call of the PDK subcircuit model of the same name, as xschem netlists do.
+
+        C$1 bot top 1e-13 cap_mim_2f0fF A=50P P=30U W=5U L=10U
+     -> XC$1 bot top cap_mim_2f0fF c_width=5U c_length=10U
+
+    Parameters
+    ----------
+    device_char : str
+        Element character of the primitive device (e.g. "C").
+    model_prefix : str
+        Only devices whose model name starts with this prefix are converted (case-insensitive).
+    param_map : Dict[str, str]
+        Mapping from primitive parameter name -> subcircuit parameter name (case-insensitive).
+        Parameters that are not listed are dropped, as is the element value.
+    """
+    name = "primitive_to_subcircuit"
+
+    def __init__(self, device_char: str, model_prefix: str, param_map: Dict[str, str]):
+        if not device_char or len(device_char.strip()) != 1:
+            raise ValueError("device_char must be a single non-empty character.")
+        self.device_char = device_char.upper()
+        self.model_prefix = model_prefix.lower()
+        self.param_map = {src.lower(): dst for src, dst in param_map.items()}
+
+    def apply(self, line: str, meta: Dict) -> str:
+        tokens = line.split()
+        if not tokens or tokens[0][0].upper() != self.device_char:
+            return line
+
+        # <name> <net> <net> [<value>] <model> [<param>=<value> ...]
+        positional = [t for t in tokens[1:] if "=" not in t]
+        if len(positional) not in (3, 4) or tokens[1:1 + len(positional)] != positional:
+            return line
+        model = positional[-1]
+        if not model.lower().startswith(self.model_prefix):
+            return line
+
+        params = dict(t.split("=", 1) for t in tokens[1 + len(positional):])
+        params = {k.lower(): v for k, v in params.items()}
+        missing = [src for src in self.param_map if src not in params]
+        if missing:
+            lineno = meta.get("lineno", "?")
+            raise ValueError(f"Line {lineno}: {model} device '{tokens[0]}' lacks parameter(s) {missing}")
+
+        leading_ws = line[:len(line) - len(line.lstrip())]
+        new_params = " ".join(f"{dst}={params[src]}" for src, dst in self.param_map.items())
+        newline = "\n" if line.endswith("\n") else ""
+        return f"{leading_ws}X{tokens[0]} {positional[0]} {positional[1]} {model} {new_params}{newline}"
+
+
 class Pipeline:
     """
     Simple rule-by-rule pipeline
@@ -494,18 +551,33 @@ def build_default_pipeline() -> Pipeline:
     return Pipeline(rules_line, rules_document)
 
 
+def build_reverse_pipeline() -> Pipeline:
+    """
+    Construct the pipeline for the reverse direction (klayout-extracted netlist to subcircuit
+    model calls). One rule per device kind; only MIM capacitors so far.
+    """
+    rules_document: List[Rule] = [
+        ContinuationFlattenRule(),
+    ]
+    rules_line: List[Rule] = [
+        PrimitiveToSubcircuitRule("C", "cap_mim_", {"W": "c_width", "L": "c_length"}),
+    ]
+    return Pipeline(rules_line, rules_document)
+
+
 def parse_args():
     p = argparse.ArgumentParser(description="Adapt a SPICE textfile by applying transformation rules.")
     p.add_argument("input", nargs="?", default="-", help="Input file path (default: stdin)")
     p.add_argument("-o", "--output", default="-", help="Output file path (default: stdout)")
     p.add_argument("--dry-run", action="store_true", help="Run transformations and print changes to stderr but do not write output (writes to stdout anyway).")
+    p.add_argument("--reverse", action="store_true", help="Convert a netlist extracted by the klayout LVS deck to subcircuit model calls for simulation (MIM capacitors only so far).")
     p.add_argument("--verbose", action="store_true", help="Verbose. Print transformed lines to stderr.")
     return p.parse_args()
 
 
 def main():
     args = parse_args()
-    pipeline = build_default_pipeline()
+    pipeline = build_reverse_pipeline() if args.reverse else build_default_pipeline()
 
     # Input stream
     if args.input == "-":

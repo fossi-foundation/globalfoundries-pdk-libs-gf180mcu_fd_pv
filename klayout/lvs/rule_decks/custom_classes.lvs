@@ -109,6 +109,24 @@ class SubcircuitModelsReader < RBA::NetlistSpiceReaderDelegate
 end
 
 # rubocop:disable Style/OneClassPerFile
+#=========== CUSTOM WRITER ===========
+# Adds the width and length of MIM capacitors to their C element, as the SPICE models take those
+# and not the area and perimeter. Other devices are written as usual.
+class PrimitiveDevicesWriter < RBA::NetlistSpiceWriterDelegate
+  def write_device(device)
+    return super unless device.device_class.is_a?(MIMCap)
+
+    nets = [RBA::DeviceClassCapacitor::TERMINAL_A, RBA::DeviceClassCapacitor::TERMINAL_B]
+           .map { |terminal| net_to_string(device.net_for_terminal(terminal)) }
+    area = device.parameter('A')
+    perimeter = device.parameter('P')
+    w, l = MIMCap.width_and_length(area, perimeter)
+    emit_line("C#{format_name(device.expanded_name)} #{nets.join(' ')} #{format('%.12g', device.parameter('C'))} " \
+              "#{format_name(device.device_class.name)} A=#{format('%.12g', area)}P P=#{format('%.12g', perimeter)}U " \
+              "W=#{format('%.12g', w)}U L=#{format('%.12g', l)}U")
+  end
+end
+
 # 4 terminals resistor device extractor
 class BResistor < RBA::DeviceClassResistorWithBulk
   def initialize
@@ -146,6 +164,18 @@ class MIMCap < RBA::DeviceClassCapacitor
     enable_parameter('C', false)
     enable_parameter('A', true)
     enable_parameter('P', true)
+  end
+
+  # Width and length (width <= length, in um) of the rectangle with the given area (um2) and
+  # perimeter (um): W + L = P / 2 and W * L = A. A plate that is not a rectangle gets the rectangle
+  # with the same area and perimeter, or a square of the same area if there is none.
+  def self.width_and_length(area, perimeter)
+    half = perimeter / 4.0
+    disc = (half * half) - area
+    return [Math.sqrt(area)] * 2 if disc.negative?
+
+    root = Math.sqrt(disc)
+    [half - root, half + root]
   end
 end
 # rubocop:enable Style/OneClassPerFile
