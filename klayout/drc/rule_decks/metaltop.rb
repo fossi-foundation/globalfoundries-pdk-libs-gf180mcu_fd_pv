@@ -41,12 +41,14 @@ GF180_DRC_REGISTRY.register(
     mt2a_l1.output('MT.2a', 'MT.2a : min. metaltop spacing : 0.38µm')
     mt2a_l1.forget
 
-    # Rule MT.2b: Space to wide Metal2 (length & width > 10um) is 0.5µm
+    # Rule MT.2b: Space to wide MetalTop (length & width > 10um) is 0.5µm
     logger.info('Executing rule MT.2b')
-    wide_top_metal = top_metal.not_interacting(top_metal.edges.with_length(nil, 10.005.um))
-    mt2b_l1 = top_metal.separation(wide_top_metal, 0.5.um, euclidian)
+    wide_top_metal = top_metal.sized(-5.um).sized(5.um).and(top_metal)
+    wide_top_edges = top_metal.edges & wide_top_metal
+    mt2b_l1 = top_metal.edges.separation(wide_top_edges, 0.5.um, euclidian, without_touching_edges)
     mt2b_l1.output('MT.2b', 'MT.2b : Space to wide MetalTop (length & width > 10um) : 0.5µm')
     mt2b_l1.forget
+    wide_top_edges.forget
     wide_top_metal.forget
 
     # Rule MT.4: Minimum MetalTop area is 0.5625µm²
@@ -70,12 +72,14 @@ GF180_DRC_REGISTRY.register(
     mt2a_l1.output('MT.2a', 'MT.2a : min. metaltop spacing : 0.46µm')
     mt2a_l1.forget
 
-    # Rule MT.2b: Space to wide Metal2 (length & width > 10um) is 0.6µm
+    # Rule MT.2b: Space to wide MetalTop (length & width > 10um) is 0.6µm
     logger.info('Executing rule MT.2b')
-    wide_top_metal = top_metal.not_interacting(top_metal.edges.with_length(nil, 10.005.um))
-    mt2b_l1 = top_metal.separation(wide_top_metal, 0.6.um, euclidian)
+    wide_top_metal = top_metal.sized(-5.um).sized(5.um).and(top_metal)
+    wide_top_edges = top_metal.edges & wide_top_metal
+    mt2b_l1 = top_metal.edges.separation(wide_top_edges, 0.6.um, euclidian, without_touching_edges)
     mt2b_l1.output('MT.2b', 'MT.2b : Space to wide MetalTop (length & width > 10um) : 0.6µm')
     mt2b_l1.forget
+    wide_top_edges.forget
     wide_top_metal.forget
 
     # Rule MT.4: Minimum MetalTop area is 0.5625µm²

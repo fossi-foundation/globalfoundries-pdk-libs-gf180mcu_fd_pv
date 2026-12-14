@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description/>
+ <original-file/>
+ <generator>drc: script='../gf180mcu.drc'</generator>
+ <top-cell>metaltop_wide_jog</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>MT.1</name>
+   <description>MT.1 : min. metaltop width : 0.44µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>MT.2a</name>
+   <description>MT.2a : min. metaltop spacing : 0.46µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>MT.2b</name>
+   <description>MT.2b : Space to wide MetalTop (length &amp; width &gt; 10um) : 0.6µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>MT.4</name>
+   <description>MT.4 : Minimum MetalTop area : 0.5625µm²</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>metaltop_wide_jog</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'MT.2b'</category>
+   <cell>metaltop_wide_jog</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (30,12;42,12)/(42,12.5;30,12.5)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MT.2b'</category>
+   <cell>metaltop_wide_jog</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (12,12.5;0,12.5)/(0,12;12,12)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MT.2b'</category>
+   <cell>metaltop_wide_jog</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (42,12.5;30,12.5)/(30,12;42,12)</value>
+   </values>
+  </item>
+ </items>
+</report-database>
