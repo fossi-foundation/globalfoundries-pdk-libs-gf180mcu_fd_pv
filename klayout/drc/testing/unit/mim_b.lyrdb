@@ -32676,5 +32676,29 @@
     <value>polygon: (-2780.696,110.44;-2780.696,336.528;-2837.276,336.528;-2837.276,335.328;-2785.696,335.328;-2785.696,110.728;-2842.296,110.728;-2842.296,341.548;-2775.676,341.548;-2775.676,335.04;-2724.096,335.04;-2724.096,110.44)</value>
    </values>
   </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.10'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-1905.345,334.71;-1905.345,334.97;-1905.085,334.97;-1905.085,334.71)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.10'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-1966.945,334.998;-1966.945,335.258;-1966.685,335.258;-1966.685,334.998)</value>
+   </values>
+  </item>
  </items>
 </report-database>
