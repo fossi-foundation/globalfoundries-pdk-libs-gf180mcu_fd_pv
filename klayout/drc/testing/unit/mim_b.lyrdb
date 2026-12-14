@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <report-database>
- <description>Report for mim_b</description>
+ <description/>
  <original-file/>
- <generator>drc: script='/home/claforge/Documents/globalfoundries-pdk-libs-gf180mcu_fd_pv/klayout/drc/gf180mcu.drc'</generator>
+ <generator>drc: script='../gf180mcu.drc'</generator>
  <top-cell>10_4_2_MIM_OptionB</top-cell>
  <tags>
  </tags>
@@ -393,6 +393,30 @@
    <comment/>
    <image/>
    <values>
+    <value>polygon: (-2980.091,812.542;-2979.731,813.024;-2943.199,813.024;-2943.559,812.542)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.3'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-2929.507,474.767;-2929.507,474.768;-2928.906,475.369;-2928.656,474.767)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.3'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
     <value>polygon: (-2905.507,474.766;-2905.963,475.157;-2905.896,475.224;-2905.502,474.766)</value>
    </values>
   </item>
@@ -429,30 +453,6 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-2980.091,812.542;-2979.731,813.024;-2943.199,813.024;-2943.559,812.542)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.3'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (-2929.507,474.767;-2929.507,474.768;-2928.906,475.369;-2928.656,474.767)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.3'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
     <value>polygon: (-2922.799,812.542;-2923.041,813.022;-2923.041,818.024;-2922.799,818.504)</value>
    </values>
   </item>
@@ -477,7 +477,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-2938.921,818.022;-2938.561,818.504;-2922.799,818.504;-2923.039,818.022)</value>
+    <value>polygon: (-2979.731,818.022;-2980.091,818.504;-2943.559,818.504;-2943.199,818.022)</value>
    </values>
   </item>
   <item>
@@ -489,7 +489,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-2979.731,818.022;-2980.091,818.504;-2943.559,818.504;-2943.199,818.022)</value>
+    <value>polygon: (-2938.921,818.022;-2938.561,818.504;-2922.799,818.504;-2923.039,818.022)</value>
    </values>
   </item>
   <item>
@@ -1209,30 +1209,6 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-2755.366,915.74;-2755.366,916.548;-2755.164,916.202;-2755.164,915.94)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.4'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (-2955.366,915.74;-2955.166,915.942;-2954.904,915.942;-2954.558,915.74)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.4'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
     <value>polygon: (-2912.057,524.926;-2912.366,525.181;-2912.31,525.237;-2912.052,524.926)</value>
    </values>
   </item>
@@ -1245,7 +1221,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-2927.655,524.361;-2928.057,524.528;-2927.656,524.929;-2927.655,524.929)</value>
+    <value>polygon: (-2755.366,915.74;-2755.366,916.548;-2755.164,916.202;-2755.164,915.94)</value>
    </values>
   </item>
   <item>
@@ -1257,67 +1233,7 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-2955.366,915.74;-2955.366,916.548;-2955.164,916.202;-2955.164,915.94)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.4'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (-2912.456,524.526;-2912.766,524.781;-2912.31,525.237;-2912.055,524.927)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.4'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (-2940.157,523.227;-2940.157,525.329;-2940.155,524.929;-2940.155,523.627)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.4'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (-2941.455,523.227;-2941.457,523.627;-2941.457,524.929;-2941.455,525.329)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.4'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (-2912.455,524.523;-2912.766,524.781;-2912.71,524.837;-2912.455,524.528)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.4'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (-2954.856,524.926;-2954.884,525.327;-2953.526,525.327;-2953.554,524.926)</value>
+    <value>polygon: (-2954.884,523.227;-2954.856,523.628;-2953.554,523.628;-2953.526,523.227)</value>
    </values>
   </item>
   <item>
@@ -1341,7 +1257,31 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (-2954.884,523.227;-2954.856,523.628;-2953.554,523.628;-2953.526,523.227)</value>
+    <value>polygon: (-2927.655,524.361;-2928.057,524.528;-2927.656,524.929;-2927.655,524.929)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.4'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-2912.455,524.523;-2912.766,524.781;-2912.71,524.837;-2912.455,524.528)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.4'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-2941.455,523.227;-2941.457,523.627;-2941.457,524.929;-2941.455,525.329)</value>
    </values>
   </item>
   <item>
@@ -1401,7 +1341,67 @@
    <comment/>
    <image/>
    <values>
+    <value>polygon: (-2940.157,523.227;-2940.157,525.329;-2940.155,524.929;-2940.155,523.627)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.4'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-2954.856,524.926;-2954.884,525.327;-2953.526,525.327;-2953.554,524.926)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.4'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
     <value>polygon: (-2955.255,523.598;-2955.255,524.956;-2954.854,524.928;-2954.854,523.626)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.4'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-2955.366,915.74;-2955.166,915.942;-2954.904,915.942;-2954.558,915.74)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.4'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-2912.456,524.526;-2912.766,524.781;-2912.31,525.237;-2912.055,524.927)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.4'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-2955.366,915.74;-2955.366,916.548;-2955.164,916.202;-2955.164,915.94)</value>
    </values>
   </item>
   <item>
@@ -1473,55 +1473,7 @@
    <comment/>
    <image/>
    <values>
-    <value>edge-pair: (-2899.63,574.918;-2899.63,574.658)/(-2899.63,574.918;-2899.63,575.178)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.5'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (-2899.89,574.918;-2899.63,574.918)/(-2899.37,574.918;-2899.63,574.918)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.5'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (-2954.849,921.741;-2953.841,921.741)/(-2954.215,921.882;-2954.475,921.882)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.5'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (-2923.164,575.035;-2923.167,575.032)/(-2922.767,575.035;-2922.764,575.038)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.5'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (-2911.532,575.254;-2911.536,575.254)/(-2911.251,574.973;-2911.219,575.005)</value>
+    <value>edge-pair: (-2754.85,921.741;-2753.84,921.741)/(-2754.215,921.881;-2754.475,921.881)</value>
    </values>
   </item>
   <item>
@@ -1545,7 +1497,67 @@
    <comment/>
    <image/>
    <values>
+    <value>edge-pair: (-2929.341,574.862;-2929.341,574.764)/(-2928.941,574.81;-2928.944,574.813)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.5'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-2929.341,574.862;-2929.341,574.764)/(-2928.944,574.813;-2928.941,574.816)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.5'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-2899.63,574.918;-2899.63,574.658)/(-2899.63,574.918;-2899.63,575.178)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.5'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-2923.164,575.035;-2923.167,575.032)/(-2922.767,575.035;-2922.764,575.038)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.5'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
     <value>edge-pair: (-2911.467,575.319;-2911.499,575.287)/(-2911.186,575.038;-2911.182,575.038)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.5'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-2911.532,575.254;-2911.536,575.254)/(-2911.251,574.973;-2911.219,575.005)</value>
    </values>
   </item>
   <item>
@@ -1581,67 +1593,7 @@
    <comment/>
    <image/>
    <values>
-    <value>edge-pair: (-2929.341,574.862;-2929.341,574.764)/(-2928.944,574.813;-2928.941,574.816)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.5'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (-2929.341,574.862;-2929.341,574.764)/(-2928.941,574.81;-2928.944,574.813)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.5'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (-2754.85,921.741;-2753.84,921.741)/(-2754.215,921.881;-2754.475,921.881)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.5'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (-2923.167,575.038;-2923.164,575.035)/(-2922.764,575.032;-2922.767,575.035)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.5'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (-2934.991,575.321;-2934.991,574.813)/(-2934.991,574.813;-2934.861,574.943)</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'MIMTM.5'</category>
-   <cell>10_4_2_MIM_OptionB</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>edge-pair: (-2949.365,917.701;-2949.365,916.641)/(-2949.365,917.041;-2949.365,917.301)</value>
+    <value>edge-pair: (-2934.991,574.813;-2934.991,574.683)/(-2934.861,574.683;-2934.991,574.813)</value>
    </values>
   </item>
   <item>
@@ -1665,7 +1617,31 @@
    <comment/>
    <image/>
    <values>
-    <value>edge-pair: (-2934.991,574.813;-2934.991,574.683)/(-2934.861,574.683;-2934.991,574.813)</value>
+    <value>edge-pair: (-2949.365,917.701;-2949.365,916.641)/(-2949.365,917.041;-2949.365,917.301)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.5'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-2899.89,574.918;-2899.63,574.918)/(-2899.37,574.918;-2899.63,574.918)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.5'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-2954.849,921.741;-2953.841,921.741)/(-2954.215,921.882;-2954.475,921.882)</value>
    </values>
   </item>
   <item>
@@ -1690,6 +1666,30 @@
    <image/>
    <values>
     <value>edge-pair: (-2953.38,575.231;-2953.38,574.915)/(-2952.981,574.943;-2952.981,575.203)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.5'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-2934.991,575.321;-2934.991,574.813)/(-2934.991,574.813;-2934.861,574.943)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.5'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (-2923.167,575.038;-2923.164,575.035)/(-2922.764,575.032;-2922.767,575.035)</value>
    </values>
   </item>
   <item>
@@ -1785,7 +1785,7 @@
    <comment/>
    <image/>
    <values>
-    <value>edge-pair: (-2904.672,625.318;-2904.422,625.568)|(-2904.844,625.99;-2905.094,625.74)</value>
+    <value>edge-pair: (-2904.466,625.524;-2904.422,625.568)|(-2904.844,625.995;-2904.844,625.99)</value>
    </values>
   </item>
   <item>
@@ -1797,7 +1797,7 @@
    <comment/>
    <image/>
    <values>
-    <value>edge-pair: (-2904.466,625.524;-2904.422,625.568)|(-2904.844,625.995;-2904.844,625.99)</value>
+    <value>edge-pair: (-2904.672,625.318;-2904.422,625.568)|(-2904.844,625.99;-2905.094,625.74)</value>
    </values>
   </item>
   <item>
@@ -32614,6 +32614,30 @@
    <image/>
    <values>
     <value>edge-pair: (-2920.912,738.336;-2920.912,738.335)|(-2920.559,738.689;-2920.559,738.69)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.10'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-1905.345,334.71;-1905.345,334.97;-1905.085,334.97;-1905.085,334.71)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'MIMTM.10'</category>
+   <cell>10_4_2_MIM_OptionB</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (-1966.945,334.998;-1966.945,335.258;-1966.685,335.258;-1966.685,334.998)</value>
    </values>
   </item>
   <item>

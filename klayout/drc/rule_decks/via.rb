@@ -39,7 +39,8 @@ end
 def via_rule_2b(idx:)
   via = ctx[METAL_MAP[idx][:via]]
 
-  edge_len = (0.26 * 3) + (3 * 0.36)
+  # A violating 4x4 via array at min spacing (0.26um) spans 4*0.26 + 3*0.26 = 1.82um
+  edge_len = (0.26 * 4) + (3 * 0.26)
   poss_4_4 = via.sized(0.2, 'square_limit').merged.sized(-0.2, 'square_limit')
   all_4x4 = poss_4_4.with_bbox_min(edge_len..nil).interacting(via, 16..nil)
   loc_exc = all_4x4.width(edge_len, projection_limits(edge_len..(1000 * edge_len))).polygons
@@ -135,6 +136,7 @@ def via_rule_3d(idx:)
   check_corner.forget
   check.forget
   cond_corner.forget
+  via_edges.forget
 end
 
 def via_rule_4a(idx:)
@@ -194,6 +196,7 @@ def via_rule_4c(idx:)
   check_corner.forget
   check.forget
   cond_corner.forget
+  via_edges.forget
 end
 
 VIA_RULE_DEFS_1 = {

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description/>
+ <original-file/>
+ <generator>drc: script='../gf180mcu.drc'</generator>
+ <top-cell>guard_ring_gr3</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>GR.1</name>
+   <description>GR.1 : Min/Max GUARD_RING_MK overlap of guard ring comp: 0</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.2</name>
+   <description>GR.2 : Min GUARD_RING_MK space to prime die Metal5: 10</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.3</name>
+   <description>GR.3 : Minimum Pplus overlap of PCOMP inside guard ring: 0</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.4</name>
+   <description>GR.4 : Minimum Metal width5: 12</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.6</name>
+   <description>GR.6 : Min PCOMP width: 16</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.11</name>
+   <description>GR.11 : Pad opening on top of GUARD_RING_MK layer</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>guard_ring_gr3</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'GR.1'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (0,0;0,4;4,4;4,0)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'GR.1'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (20,0;20,4;24,4;24,0)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'GR.3'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (20.5,0.5;20.5,3.5;23.5,3.5;23.5,0.5)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'GR.6'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0.5,0.5;0.5,3.5)|(3.5,3.5;3.5,0.5)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'GR.6'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (3.5,0.5;0.5,0.5)|(0.5,3.5;3.5,3.5)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'GR.6'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (20.5,0.5;20.5,3.5)|(23.5,3.5;23.5,0.5)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'GR.6'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (23.5,0.5;20.5,0.5)|(20.5,3.5;23.5,3.5)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'GR.11'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (0,0;0,4;4,4;4,0)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'GR.11'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (20,0;20,4;24,4;24,0)</value>
+   </values>
+  </item>
+ </items>
+</report-database>

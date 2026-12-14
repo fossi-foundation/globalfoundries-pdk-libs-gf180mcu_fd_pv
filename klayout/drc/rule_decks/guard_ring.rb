@@ -67,7 +67,7 @@ GF180_DRC_REGISTRY.register(
 
   # Rule GR.3: Minimum Pplus overlap of PCOMP inside guard ring: 0
   logger.info('Executing rule GR.3')
-  gr3_l1 = guard_ring_comp.not_in(pplus)
+  gr3_l1 = comp.and(guard_ring_mk).not(pplus)
   gr3_l1.output('GR.3', 'GR.3 : Minimum Pplus overlap of PCOMP inside guard ring: 0')
   gr3_l1.forget
 
