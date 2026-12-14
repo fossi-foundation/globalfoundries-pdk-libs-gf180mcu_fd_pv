@@ -229,7 +229,7 @@ module GF180DRC
         end
       end
 
-      result
+      result.sort_by { |d| [-d.priority.to_i, d.id.to_s] }
     end
 
     def from_klayout_params(raw_params:, registry:)

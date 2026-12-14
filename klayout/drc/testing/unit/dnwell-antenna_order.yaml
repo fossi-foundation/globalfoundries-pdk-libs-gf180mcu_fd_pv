@@ -1,0 +1,4 @@
+variant: "A"
+decks: "antenna,dnwell"
+workers: 1
+run_mode: "deep"
