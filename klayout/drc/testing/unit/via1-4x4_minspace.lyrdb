@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description/>
+ <original-file/>
+ <generator>drc: script='../gf180mcu.drc'</generator>
+ <top-cell>via1_4x4_minspace</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>V1.1</name>
+   <description>V1.1 : Min/max via1 size . : 0.26µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>V1.2a</name>
+   <description>V1.2a : min. via1 spacing : 0.26µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>V1.2b</name>
+   <description>V1.2b : Space in 4x4 or larger via1 array : 0.36µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>V1.3a</name>
+   <description>V1.3a : metal1 overlap of via1 &gt;= 0</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>V1.3c</name>
+   <description>V1.3c : metal1 (&lt; 0.34um) end-of-line overlap of via1: 0.06µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>V1.3d</name>
+   <description>V1.3d : If metal1 overlap via1 by &lt; 0.04um on one side, adjacent metal1 edges overlap. : 0.06µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>V1.4a</name>
+   <description>V1.4a : metal2 overlap of via1 &gt;= 0.01 upper_metal</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>V1.4b</name>
+   <description>V1.4b : metal2 (&lt; 0.34um) end-of-line overlap of via1 : 0.06µm</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>V1.4c</name>
+   <description>V1.4c : If metal2 overlap via1 by &lt; 0.04um on one side, adjacent metal2 edges overlap. : 0.06µm</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>via1_4x4_minspace</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0.52,1.04;0.52,1.3)|(0.26,1.3;0.26,1.04)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.04,0;1.04,0.26)|(0.78,0.26;0.78,0)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.56,0;1.56,0.26)|(1.3,0.26;1.3,0)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0.52,0.78;0.78,0.78)|(0.78,1.04;0.52,1.04)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.04,0.52;1.04,0.78)|(0.78,0.78;0.78,0.52)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.04,0.26;1.3,0.26)|(1.3,0.52;1.04,0.52)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.04,1.56;1.04,1.82)|(0.78,1.82;0.78,1.56)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0.52,0;0.52,0.26)|(0.26,0.26;0.26,0)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0.52,1.3;0.78,1.3)|(0.78,1.56;0.52,1.56)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0,1.3;0.26,1.3)|(0.26,1.56;0,1.56)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0.52,1.56;0.52,1.82)|(0.26,1.82;0.26,1.56)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0.52,0.26;0.78,0.26)|(0.78,0.52;0.52,0.52)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.56,0.78;1.82,0.78)|(1.82,1.04;1.56,1.04)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.56,1.3;1.82,1.3)|(1.82,1.56;1.56,1.56)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.56,0.52;1.56,0.78)|(1.3,0.78;1.3,0.52)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.56,1.56;1.56,1.82)|(1.3,1.82;1.3,1.56)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0,0.26;0.26,0.26)|(0.26,0.52;0,0.52)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.04,0.78;1.3,0.78)|(1.3,1.04;1.04,1.04)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.56,1.04;1.56,1.3)|(1.3,1.3;1.3,1.04)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.04,1.3;1.3,1.3)|(1.3,1.56;1.04,1.56)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0,0.78;0.26,0.78)|(0.26,1.04;0,1.04)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.04,1.04;1.04,1.3)|(0.78,1.3;0.78,1.04)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (1.56,0.26;1.82,0.26)|(1.82,0.52;1.56,0.52)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'V1.2b'</category>
+   <cell>via1_4x4_minspace</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>edge-pair: (0.52,0.52;0.52,0.78)|(0.26,0.78;0.26,0.52)</value>
+   </values>
+  </item>
+ </items>
+</report-database>
