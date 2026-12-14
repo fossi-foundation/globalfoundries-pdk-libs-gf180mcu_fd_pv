@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description/>
+ <original-file/>
+ <generator>drc: script='../gf180mcu.drc'</generator>
+ <top-cell>guard_ring_gr3</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>GR.1</name>
+   <description>GR.1 : Min/Max GUARD_RING_MK overlap of guard ring comp: 0</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.2</name>
+   <description>GR.2 : Min GUARD_RING_MK space to prime die Metal5: 10</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.3</name>
+   <description>GR.3 : Minimum Pplus overlap of PCOMP inside guard ring: 0</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.4</name>
+   <description>GR.4 : Minimum Metal width5: 12</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.6</name>
+   <description>GR.6 : Min PCOMP width: 16</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>GR.11</name>
+   <description>GR.11 : Pad opening on top of GUARD_RING_MK layer</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>guard_ring_gr3</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'GR.3'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (160,0;160,20;180,20;180,0)</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'GR.3'</category>
+   <cell>guard_ring_gr3</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (200,0;200,20;220,20;220,0)</value>
+   </values>
+  </item>
+ </items>
+</report-database>
