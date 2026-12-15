@@ -43,10 +43,13 @@ end
 # =========================================================
 # POLY
 # =========================================================
+# Priority -10 ensures all antenna decks run AFTER priority-0 connectivity decks
+# (dnwell, nwell, lvpwell, nat, ldnmos, ldpmos) in sequential runs so calling
+# clear_connections here cannot wipe out the shared connectivity graph.
 GF180_DRC_REGISTRY.register(
   id: 'antenna_poly2',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   # Clear all connections so far
@@ -68,7 +71,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_contact',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   # Clear all connections so far
@@ -95,7 +98,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_metal1',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   # Clear all connections so far
@@ -129,7 +132,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_via1',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   # Clear all connections so far
@@ -162,7 +165,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_metal2',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   # Clear all connections so far
@@ -196,7 +199,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_via2',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   next unless ctx.metal_level_numerical >= 3
@@ -242,7 +245,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_metal3',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   next unless ctx.metal_level_numerical >= 3
@@ -292,7 +295,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_via3',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   next unless ctx.metal_level_numerical >= 4
@@ -343,7 +346,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_metal4',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   next unless ctx.metal_level_numerical >= 4
@@ -398,7 +401,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_via4',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   next unless ctx.metal_level_numerical >= 5
@@ -451,7 +454,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_metal5',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   next unless ctx.metal_level_numerical >= 5
@@ -508,7 +511,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_via5',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   next unless ctx.metal_level_numerical >= 6
@@ -563,7 +566,7 @@ end
 GF180_DRC_REGISTRY.register(
   id: 'antenna_metaltop',
   path: __FILE__,
-  priority: 10,
+  priority: -10,
   tags: %w[all feol antenna]
 ) do
   next unless ctx.metal_level_numerical >= 6
