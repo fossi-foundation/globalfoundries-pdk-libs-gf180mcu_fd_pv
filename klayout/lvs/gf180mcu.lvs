@@ -146,14 +146,28 @@ SPICE_WITH_COMMENTS = bool_check?($spice_comments, default: true)
 
 logger.info("Extracted netlist with comments in details: #{SPICE_WITH_COMMENTS}")
 
+#================================================
+# --------------- CUSTOM CLASSES ----------------
+#================================================
+
+# %include rule_decks/custom_classes.lvs
+
+# Writer for the extracted netlist, using the new delegate
+def extracted_netlist_writer
+  writer = RBA::NetlistSpiceWriter.new(PrimitiveDevicesWriter.new)
+  writer.use_net_names = SPICE_WITH_NET_NAMES
+  writer.with_comments = SPICE_WITH_COMMENTS
+  writer
+end
+
 #=== TARGET NETLIST ===
 if $target_netlist
   logger.info("LVS extracted netlist at: #{$target_netlist}")
-  target_netlist($target_netlist, write_spice(SPICE_WITH_NET_NAMES, SPICE_WITH_COMMENTS),
+  target_netlist($target_netlist, extracted_netlist_writer,
                  "Extracted by KLayout with GF180MCU LVS runset on : #{Time.now.strftime('%d/%m/%Y %H:%M')}")
 else
   netlist_path = layout_dir.join("#{source.cell_name}_extracted.cir")
-  target_netlist(netlist_path.to_s, write_spice(SPICE_WITH_NET_NAMES, SPICE_WITH_COMMENTS),
+  target_netlist(netlist_path.to_s, extracted_netlist_writer,
                  "Extracted by KLayout with GF180MCU LVS runset on : #{Time.now.strftime('%d/%m/%Y %H:%M')}")
   logger.info("GF180MCU KLayout LVS extracted netlist file at: #{source.cell_name}_extracted.cir")
 end
@@ -254,12 +268,6 @@ error('Sorry! Currently, only MIM_OPTION B is supported.') if MIM_OPTION != 'B'
 MIM_CAP = $mim_cap || '2'
 
 logger.info("MIM CAP selected: #{MIM_CAP}")
-
-#================================================
-# --------------- CUSTOM CLASSES ----------------
-#================================================
-
-# %include rule_decks/custom_classes.lvs
 
 # Instantiate a reader using the new delegate
 reader = RBA::NetlistSpiceReader.new(SubcircuitModelsReader.new)
