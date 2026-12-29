@@ -564,15 +564,22 @@ GF180_DRC_REGISTRY.register(
 ) do
   # Size ntap by 20um, staying inside all_nwell, using octagon_limit to approximate a circle.
   # Use steps of 0.5, compatible with min space of nwell (0.6) and of DNWELL (2.5).
+  # octagon_limit never under-sizes, but reaches up to 8% too far towards the octagon's corners,
+  # so this only tells that a tap is in the same well. The distance is checked as in DF.14.
   logger.info('Preparations for rule DF.13_LV')
   df13_ntap_sized = ntap.sized(20.um, size_inside(all_nwell), steps(40), octagon_limit)
   df13_ntap_sized_by20 = df13_ntap_sized
   logger.info('Executing rule DF.13_LV')
   pactive_3p3v = pactive.not_interacting(v5_xtor).not_interacting(dualgate)
-  df13_l1 = pactive_3p3v.not_interacting(df13_ntap_sized_by20)
+  df13_poss_bad_active = pactive_3p3v.not_interacting(ntap.sized(20.0.um, diamond_limit))
+  df13_good_active = df13_poss_bad_active.sep(ntap, 20.0.um).polygons
+  df13_l1 = df13_poss_bad_active.not_interacting(df13_good_active)
+  df13_l1 = df13_l1.or(pactive_3p3v.not_interacting(df13_ntap_sized_by20))
   df13_l1.output('DF.13_LV',
                  'DF.13_LV : Max distance of Nwell tap (NCOMP inside Nwell) from (PCOMP inside Nwell): 20um')
   df13_l1.forget
+  df13_good_active.forget
+  df13_poss_bad_active.forget
   pactive_3p3v.forget
   df13_ntap_sized_by20.forget
   df13_ntap_sized.forget
@@ -587,15 +594,22 @@ GF180_DRC_REGISTRY.register(
 ) do
   # Size ntap by 15um, staying inside all_nwell, using octagon_limit to approximate a circle.
   # Use steps of 0.5, compatible with min space of nwell (0.6) and of DNWELL (2.5).
+  # octagon_limit never under-sizes, but reaches up to 8% too far towards the octagon's corners,
+  # so this only tells that a tap is in the same well. The distance is checked as in DF.14.
   logger.info('Preparations for rule DF.13_MV')
   df13_ntap_sized = ntap.sized(15.um, size_inside(all_nwell), steps(30), octagon_limit)
   df13_ntap_sized_by15 = df13_ntap_sized
   logger.info('Executing rule DF.13_MV')
   pactive_56v = pactive.overlapping(dualgate)
-  df13_l1 = pactive_56v.not_interacting(df13_ntap_sized_by15)
+  df13_poss_bad_active = pactive_56v.not_interacting(ntap.sized(15.0.um, diamond_limit))
+  df13_good_active = df13_poss_bad_active.sep(ntap, 15.0.um).polygons
+  df13_l1 = df13_poss_bad_active.not_interacting(df13_good_active)
+  df13_l1 = df13_l1.or(pactive_56v.not_interacting(df13_ntap_sized_by15))
   df13_l1.output('DF.13_MV',
                  'DF.13_MV : Max distance of Nwell tap (NCOMP inside Nwell) from (PCOMP inside Nwell): 15um')
   df13_l1.forget
+  df13_good_active.forget
+  df13_poss_bad_active.forget
   pactive_56v.forget
   df13_ntap_sized_by15.forget
   df13_ntap_sized.forget
