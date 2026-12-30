@@ -23,6 +23,10 @@ module GF180DRC
       # Extract polygons from the layout database.
       # Uses register_layer so it cannot be redefined later by accident.
       extract_single_layer_from_design = lambda do |name, layer, datatype|
+        # Record where the layer came from, so rules that must read the raw
+        # shapes do not have to repeat the layer numbers (see zeroarea.rb).
+        ctx.register_source_layer(name, layer, datatype)
+
         ctx.register_layer(name) do
           ps = ctx.drc.polygons(layer, datatype)
           merge ? ps.merged : ps

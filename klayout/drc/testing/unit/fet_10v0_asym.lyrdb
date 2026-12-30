@@ -1514,8 +1514,8 @@
    </categories>
   </category>
   <category>
-   <name>poly2_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on poly2</description>
+   <name>poly2_drawn_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on poly2_drawn</description>
    <categories>
    </categories>
   </category>
@@ -1612,246 +1612,6 @@
   <category>
    <name>zener_ZEROAREA</name>
    <description>ZEROAREA : zero-area polygon on zener</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>comp_label_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on comp_label</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>poly2_label_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on poly2_label</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>mdiode_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on mdiode</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>ndmy_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on ndmy</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>pmndmy_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on pmndmy</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>contact_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on contact</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal1_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal1</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal1_slot_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal1_slot</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal1_dummy_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal1_dummy</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal1_blk_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal1_blk</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal1_label_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal1_label</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal1_res_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal1_res</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>via1_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on via1</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal2_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal2</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal2_slot_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal2_slot</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal2_dummy_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal2_dummy</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal2_blk_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal2_blk</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal2_label_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal2_label</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal2_res_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal2_res</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>via2_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on via2</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal3_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal3</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal3_slot_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal3_slot</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal3_dummy_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal3_dummy</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal3_blk_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal3_blk</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal3_label_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal3_label</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal3_res_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal3_res</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>via3_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on via3</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal4_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal4</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal4_slot_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal4_slot</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal4_dummy_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal4_dummy</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal4_blk_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal4_blk</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal4_label_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal4_label</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal4_res_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal4_res</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>via4_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on via4</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal5_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal5</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal5_slot_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal5_slot</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal5_dummy_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal5_dummy</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal5_blk_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal5_blk</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal5_label_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal5_label</description>
-   <categories>
-   </categories>
-  </category>
-  <category>
-   <name>metal5_res_ZEROAREA</name>
-   <description>ZEROAREA : zero-area polygon on metal5_res</description>
    <categories>
    </categories>
   </category>
@@ -2036,6 +1796,36 @@
    </categories>
   </category>
   <category>
+   <name>comp_label_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on comp_label</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>poly2_label_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on poly2_label</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>mdiode_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on mdiode</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ndmy_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on ndmy</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>pmndmy_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on pmndmy</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
    <name>pad_ZEROAREA</name>
    <description>ZEROAREA : zero-area polygon on pad</description>
    <categories>
@@ -2068,6 +1858,216 @@
   <category>
    <name>border_ZEROAREA</name>
    <description>ZEROAREA : zero-area polygon on border</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>contact_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on contact</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal1_drawn_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal1_drawn</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal1_slot_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal1_slot</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal1_dummy_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal1_dummy</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal1_label_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal1_label</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal1_blk_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal1_blk</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal1_res_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal1_res</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>via1_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on via1</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal2_drawn_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal2_drawn</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal2_slot_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal2_slot</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal2_dummy_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal2_dummy</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal2_blk_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal2_blk</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal2_label_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal2_label</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal2_res_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal2_res</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>via2_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on via2</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal3_drawn_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal3_drawn</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal3_slot_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal3_slot</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal3_dummy_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal3_dummy</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal3_blk_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal3_blk</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal3_label_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal3_label</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal3_res_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal3_res</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>via3_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on via3</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal4_drawn_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal4_drawn</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal4_slot_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal4_slot</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal4_dummy_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal4_dummy</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal4_blk_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal4_blk</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal4_label_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal4_label</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal4_res_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal4_res</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>via4_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on via4</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal5_drawn_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal5_drawn</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal5_slot_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal5_slot</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal5_dummy_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal5_dummy</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal5_blk_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal5_blk</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal5_label_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal5_label</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>metal5_res_ZEROAREA</name>
+   <description>ZEROAREA : zero-area polygon on metal5_res</description>
    <categories>
    </categories>
   </category>

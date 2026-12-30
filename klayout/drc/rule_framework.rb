@@ -10,13 +10,14 @@ require 'time'
 module RuleFramework
   # Defines the context for DRC execution: the runtime options and generic layers
   class Context
-    attr_reader :logger, :options, :drc
+    attr_reader :logger, :options, :drc, :source_layers
 
     def initialize(drc_engine:, logger:, options:)
       @drc = drc_engine
       @logger = logger
       @options = options
       @layers = {}
+      @source_layers = {}
     end
 
     # Use ctx.register_layer(:foo) { ctx[:bar].and(ctx[:baz]) }
@@ -26,6 +27,13 @@ module RuleFramework
       raise "Derived layer #{key} already defined" if @layers.key?(key)
 
       @layers[key] = block.call
+    end
+
+    # Records the GDS (layer, datatype) a layer was read from, in the order it
+    # was extracted.  Rules that have to bypass the DRC layer pipeline can then
+    # find the original shapes without repeating the layer numbers.
+    def register_source_layer(name, layer, datatype)
+      @source_layers[name.to_sym] = [layer, datatype]
     end
 
     def [](name)
@@ -55,6 +63,8 @@ module RuleFramework
 
     # Common “globals” from old style decks
     def logger = @ctx.logger
+
+    def source_layers = @ctx.source_layers
 
     def method_missing(name, *args, &block)
       # First: layer access (only for zero-arg calls)
